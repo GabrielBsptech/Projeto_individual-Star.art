@@ -11,12 +11,12 @@ function salvarTentativa(idUsuario, quiz, acertos, total) {
 function buscarResumosPorUsuario(idUsuario) {
     var sql = `
         SELECT quiz,
-               COUNT(*) AS tentativas,
-               ROUND(AVG(acertos / total * 100)) AS media
+               COUNT(*) AS qtd,
+               SUM(acertos) AS acertos,
+               SUM(total) AS total
         FROM quiz_tentativa
         WHERE fk_usuario = ?
-        GROUP BY quiz
-        ORDER BY quiz;
+        GROUP BY quiz;
     `;
     return database.executar(sql, [idUsuario]);
 }

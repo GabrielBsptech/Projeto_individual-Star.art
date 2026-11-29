@@ -154,6 +154,36 @@ img {
   flex-direction: row-reverse;
 }
 
+.topico-socio {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.topico-socio + .topico-socio {
+  margin-top: 80px;
+}
+
+.topico-socio .topico-texto {
+  text-align: center;
+}
+
+.topico-socio .topico-texto h3 {
+  display: block;
+  text-align: left;
+}
+
+.topico-socio + .topico-socio .topico-texto h3 {
+  text-align: right;
+}
+
+.divisor-socio {
+  width: 100%;
+  max-width: 600px;
+  height: 5px;
+  background: #7A2828;
+  margin: 80px auto;
+}
+
 .topico-img {
   width: 45%;
   max-width: 420px;
@@ -300,19 +330,6 @@ img {
 
 .topico:nth-of-type(2) { transition-delay: 0.1s; }
 .topico:nth-of-type(3) { transition-delay: 0.2s; }
-
-/* ========== RESPONSIVO ========== */
-@media (max-width: 760px) {
-  .topico,
-  .topico.invertido {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .topico-img {
-    width: 100%;
-  }
-}
 
 
 .grifo-escuro {

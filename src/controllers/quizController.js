@@ -1,4 +1,4 @@
-var quizModel = require("../models/quizModel");
+ var quizModel = require("../models/quizModel");
 
 function salvar(req, res) {
     var idUsuario = parseInt(req.body.idUsuario);
