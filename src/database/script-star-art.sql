@@ -40,9 +40,41 @@ GROUP BY u.id, u.nome
 ORDER BY u.nome, u.id;
 
 
+--MOSTRA UMA DETERMINADA PORCENTAGEM DE UM QUIZ FEITO
+SELECT quiz AS tema, 
+       ROUND((SUM(acertos) / SUM(total)) * 100, 2) AS percentual 
+       FROM quiz_tentativa 
+       WHERE fk_usuario = 2 --Id de exemplo
+       AND quiz = 'Sistema solar'; --quiz de explo
+
+
+--MOSTRA OS ACERTOS TOTAL E O TOTAL DE QUESTÕES E O PERCENTUAL DE TUDO DE UM USUARIO ESPECIFICO
+SELECT
+  quiz AS tema,
+  COUNT(*) AS tentativas,
+  SUM(acertos) AS acertos,
+  SUM(total) AS total,
+  ROUND((SUM(acertos) / SUM(total)) * 100, 2) AS percentual
+FROM quiz_tentativa
+WHERE fk_usuario = 2 --Id de exemplo
+GROUP BY quiz;
+
+
+
 --MUDA O NOME DO USUARIO PARA OUTRO
 UPDATE usuarios SET nome = 'Gabriel santos' WHERE id = 1;
 
 
--- Altera a tentativa de quiz com id = 6: passa ela para o usuário 5 e deixa o resultado em 5 acertos de 5 questões (100%).
-UPDATE quiz_tentativa SET fk_usuario = 5, acertos = 5, total = 5 WHERE id = 6;
+--INDENTIFICA O ID E O TOTAL DO QUIZ DO USUARIO
+SELECT id, quiz, acertos, total
+       FROM quiz_tentativa
+WHERE fk_usuario = 2 --Id de exemplo
+ORDER BY dt_tentativa DESC;
+
+
+--ALTERA O RESULTADO DE UM QUIZ ESPECIXFICO
+UPDATE quiz_tentativa
+       SET acertos = 5, -- EXEMPLO DE ACERTOS
+    total = 5 -- QUANTIDADE TOTAL DO QUIZ 
+WHERE id = 3 -- ID DE EXEMPLO DA TENTATIVA
+  AND fk_usuario = 2; -- ID DE USUARIO DE EXEMPLO
