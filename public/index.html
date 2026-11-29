@@ -43,25 +43,21 @@
       </div>
        <div class="topico topico-socio aparecer">
         <div class="topico-texto">
-          <h3 class="topico-tag">Somos pequenos</h3>
-          <p>textos para socio textos para sociotextos para sociotextos para sociotextos para sociotextos para socio
-            textos para sociovtextos para sociotextos para sociotextos para sociotextos para socio
-            textos para sociotextos para sociotextos para sociotextos para sociotextos para sociotextos para socio
-
-            textos para sociotextos para socio</p>
+          <h3 class="topico-tag">Desde pequeno, olhando para o espaço</h3>
+          <p> Quando eu era criança, tinha um sonho de ser piloto de foguete e explorar o espaço e minha.
+            Com o tempo fui crescendo, mas a curiosidade permaneceu.
+            Mesmo que aqule sonhos tenha tomado outros caminhos, o interesse pela astronomia nunca desapareceu. 
+          </p>
         </div>
-      </div>
+      </div>  
       
       
       </div>
        <div class="topico topico-socio aparecer">
         <div class="topico-texto">
-          <h3 class="topico-tag">Somos pequenos</h3>
-          <p>textos para socio textos para sociotextos para sociotextos para sociotextos para sociotextos para socio
-            textos para sociovtextos para sociotextos para sociotextos para sociotextos para socio
-            textos para sociotextos para sociotextos para sociotextos para sociotextos para sociotextos para socio
-
-            textos para sociotextos para socio</p>
+          <h3 class="topico-tag">Sempre existe algo novo lá fora</h3>
+          <p>Mesmo com o avanço da ciência, ainda existem muitas perguntas sobre o universo esperando por respostas. 
+            E é justamente isso que me interessa, que quanto mais aprendemos mais queremos descobrir.</p>
         </div>
       </div>
       
@@ -86,9 +82,9 @@
         <div class="topico-texto">
           <span class="topico-tag">O porque do projeto?</span>
           <h3>Onde a luz não escapa</h3>
-          <p>A ideia nasceu por um projeto da faculdade, 
-            em algo que gosto, tive muita curiosidade e gosto por isso
-            então se encaixou.
+          <p>A astronomia e a ciencia em geral sempre foi algo que me gerava curiosidade. Desde pequeno, gosto de aprender masi sobre e tudo alem dele,
+            quando surgiu a oportunidade de desenvolver um projeto sobre mim decidi que era o que melhor me representava e quis
+            compartilhar algo que se interessava.
           </p>
         </div>
       </div>
@@ -98,13 +94,13 @@
         <div class="topico-texto">
           <span class="topico-tag">Entretenimento</span>
           <h3>Além do que vemos</h3>
-          <p>Achou interessante esse porjeto? mas gostaria de assistir algo relacionado ao mesmo?
+          <p>Achou interessante esse projeto? mas gostaria de assistir algo relacionado ao mesmo?
             Aqui vai algumas sugestões do que assistir: 
           </p>
           <p class="topico-tag"><mark class="grifo-escuro">interstellar</mark></p> <br>
           <p class="topico-tag"><mark class="grifo-escuro">The Big Bang Theory</mark></p> <br>
           <p class="topico-tag"><mark class="grifo-escuro">De volta para o futuro</mark></p> <br>
-          <p class="topico-tag"><mark class="grifo-escuro">Cidade das Estrelas</mark></p>
+          <p class="topico-tag"><mark class="grifo-escuro">Extraordinário</mark></p>
         </div>
       </div>   
 
@@ -119,9 +115,8 @@
 
         <div class="sobre-texto">
           Por volta dos meus 10 anos meu tio me deixou assintindo Cosmos apresentado por Carl Segan um episodio que ele explica um pouco sobre a 4°Dimensão,
-         apesar de ter 10 anos e não entender nada gostei muito sobre, foi apartir disso que me interessou a buscar
-            mais conhecimento nessa area, series que recomendo se gostam de ficção é The Big Bang Theory, Cosmos, Star Trek, Ruptura
-          etc. <br>
+         apesar de ter 10 anos e não entender nada gostei muito sobre, mesmo quando menor tendo o sonho de ser piloto de foguete disso que me interessou a ter
+            mais conhecimento nessa area, series que me fizeram gostar mais de ficção é The Big Bang Theory, Cosmos, Ruptura etc. <br>
            <p>Com o projeto da faculade com o tema sobre mim, decidi mostrar algo pelo que me interesso muito e creio que
           mais pessoas devem ter esse conhecimento, seguindo pela ODS-ONU o quarto item é sobre educação de qualidade,
           em que uma nação com mais conhecimento abirá novos mundos a todos. Meu objetivo é mostrar que a astronomia é
@@ -148,54 +143,7 @@
     <small>Desenvolvido por Gabriel Borges © 2026 </small>
   </footer>
 
-  <script>
-    var hero = document.querySelector('.hero');
-    var marte = document.querySelector('.marte');
-    var texto = document.querySelector('.hero-texto');
-    var fundo = document.querySelector('.estrelas');
-
-    function animarHero() {
-      var total = hero.offsetHeight - window.innerHeight;
-      var p = window.scrollY / total;
-      if (p < 0) p = 0;
-      if (p > 1) p = 1;
-
-      marte.style.transform = 'translateX(' + (p * 12) + 'vw) scale(' + (1 + p * 1.2) + ') rotate(' + (p * 30) + 'deg)';
-
-      texto.style.opacity = 1 - p * 1.5;
-      texto.style.transform = 'translateY(' + (-p * 80) + 'px)';
-
-      fundo.style.transform = 'translateY(' + (p * 120) + 'px) scale(' + (1 + p * 0.15) + ')';
-    }
-
-    window.addEventListener('scroll', animarHero);
-    animarHero();
-
-    var navbar = document.getElementById('navbar');
-
-    function encolherLogo() {
-      if (window.scrollY > 50) {
-        navbar.classList.add('pequena');
-      } else {
-        navbar.classList.remove('pequena');
-      }
-    }
-
-    window.addEventListener('scroll', encolherLogo);
-    encolherLogo();
-
-    var observador = new IntersectionObserver(function (itens) {
-      itens.forEach(function (item) {
-        if (item.isIntersecting) {
-          item.target.classList.add('visivel');
-        }
-      });
-    }, { threshold: 0.2 });
-
-    document.querySelectorAll('.aparecer').forEach(function (el) {
-      observador.observe(el);
-    });
-  </script>
+  <script src="js/index.js"></script>
 
 </body>
 

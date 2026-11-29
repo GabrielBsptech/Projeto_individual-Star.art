@@ -204,7 +204,7 @@ img {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #7a1f1f;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 }
 
 .topico-texto h3 {
@@ -272,7 +272,7 @@ img {
   margin-bottom: 16px;
 }
 
-/* ========== RODAPÉ ========== */
+
 .rodape {
   background: #1e1e1e;
   color: #ffffff;
@@ -316,7 +316,6 @@ img {
   color: #aaaaaa;
 }
 
-/* ========== ANIMAÇÃO DE APARECER AO ROLAR ========== */
 .aparecer {
   opacity: 0;
   transform: translateY(40px);
@@ -333,8 +332,8 @@ img {
 
 
 .grifo-escuro {
-  background-color: #572017; /* Fundo escuro para dar contraste */
-  color: #ffffff;            /* Cor da letra branca */
-  padding: 2px 6px;          /* Espaço interno para o texto não encostar na borda */
-  border-radius: 0px;        /* Cantos levemente arredondados (opcional) */
+  background-color: #572017; 
+  color: #ffffff;           
+  padding: 2px 6px;         
+  border-radius: 0px;     
 }
